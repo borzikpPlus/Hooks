@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>MyFirstProject</title>
+  <style>
+    body {
+      margin: 0;
+    }
+    .page {
+      min-height: 100vh;
+    }
+    .bar {
+      text-align: right;
+      padding: 5px 10px;
+      border-bottom: 1px solid #ccc;
+    }
+    .bar input {
+      margin: 0 15px 0 5px;
+    }
+    .text {
+      padding: 10px;
+    }
+  </style>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [theme, setTheme] = useState('light');
+
+      const pageStyle = {
+        background: theme === 'dark' ? '#222' : '#fff',
+        color: theme === 'dark' ? '#fff' : '#000'
+      };
+
+      return (
+        <div className="page" style={pageStyle}>
+          <div className="bar">
+            Dark
+            <input
+              type="radio"
+              name="theme"
+              checked={theme === 'dark'}
+              onChange={() => setTheme('dark')}
+            />
+            Light
+            <input
+              type="radio"
+              name="theme"
+              checked={theme === 'light'}
+              onChange={() => setTheme('light')}
+            />
+          </div>
+          <p className="text">
+            Объект state описывает внутреннее состояние компонента, он похож на props
+            за тем исключением, что состояние определяется внутри компонента и доступно
+            только из компонента. Если props представляет входные данные, которые
+            передаются в компонент извне, то состояние хранит такие объекты, которые
+            создаются в компоненте и полностью зависят от компонента.
+          </p>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
